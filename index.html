@@ -26,7 +26,6 @@
     <nav aria-label="主選單">
       <a href="#agrivoltaic">羊電共生</a>
       <a href="#services">服務</a>
-      <a href="#results">實績</a>
       <a href="#lamb">國產羊肉</a>
       <a href="#about">關於我們</a>
       <a href="#contact">聯絡我們</a>
@@ -70,7 +69,7 @@
       <figure><img src="assets/photos/flock-under-panels.jpg" alt="一群黑肚綿羊在高架光電板下" width="591" height="443" loading="lazy"><figcaption>高架設計讓羊群在板下自由移動</figcaption></figure>
       <figure><img src="assets/photos/feeding-under-panels.jpg" alt="羊群在光電板下的分區內進食" width="590" height="442" loading="lazy"><figcaption>依分區輪牧，草吃完再換區</figcaption></figure>
     </div>
-    <p class="src">照片：羊來了有限公司，台西光電案場，2026 年。</p>
+    <p class="src">照片：羊來了有限公司，光電案場放牧現場，2026 年。</p>
 
   </div>
 </section>
@@ -87,25 +86,7 @@
   </div>
 </section>
 
-<section class="band" id="results">
-  <div class="wrap">
-    <div class="head"><h2>台西光電案場實測</h2><p>2026 年 3 月起，我們在雲林台西的地面型光電案場放牧黑肚綿羊，分 A 到 H 八區輪牧。</p></div>
-    <div class="stats">
-      <div><b class="num">13,554</b><span>施作總面積（平方公尺），約 1.36 公頃</span></div>
-      <div><b class="num">1,044</b><span>累積施作羊次，逐日記錄</span></div>
-      <div><b class="num">55–80%</b><span>各區吃草前後的草高降低率</span></div>
-      <div><b class="num">8</b><span>個分區輪牧，每隻羊耳標、定期秤重</span></div>
-    </div>
-    <div class="chart">
-      <div>
-        <h3>七個完成區，草高平均降低約三分之二</h3>
-        <p>草高降低率最高的是 F 區（80%，66 公分降到 13 公分），最低的是 E 區（55%）。H 區面積最大，目前仍在記錄中。</p>
-        <p class="src">資料來源：羊來了有限公司〈生物除草計畫區域表〉，施作期間 2026-03-04 起，資料更新至 2026-05-25。</p>
-      </div>
-      <div class="bars" id="bars" role="img" aria-label="各區草高降低率：A 72%、B 62%、C 75%、D 66%、E 55%、F 80%、G 67%"></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="band" id="lamb" style="padding-top:0">
   <div class="wrap">
@@ -197,15 +178,5 @@
     </div>
   </div>
 </footer>
-
-<script>
-{
-  const zones=[["A",72],["B",62],["C",75],["D",66],["E",55],["F",80],["G",67]];
-  const max=Math.max(...zones.map(z=>z[1]));
-  document.getElementById("bars").innerHTML=zones.map(([k,v])=>
-    `<div class="bar${v===max?" best":""}"><span>${k} 區</span><span class="track"><span class="fill" style="display:block;width:${v}%"></span></span><span class="v">${v}%</span></div>`).join("")+
-    `<div class="bar"><span>H 區</span><span class="track"></span><span class="v" style="font-size:13px">記錄中</span></div>`;
-}
-</script>
 </body>
 </html>
