@@ -7,8 +7,10 @@
 | `index.html` | 首頁：羊電共生、服務、三郎牧羊場國產羊肉、關於、聯絡 |
 | `privacy.html` | 隱私權政策（含資料刪除方式，Meta 需要） |
 | `terms.html` | 服務條款（網路購物） |
-| `style.css` | 樣式（品牌藍 #004a8f、品牌黃 #fde050） |
-| `assets/` | 標誌、符號、羊電共生分層插圖（取自 2026-07-06 名片輔助圖形提案） |
+| `style.css` | 樣式（品牌藍 #004a8f、品牌黃 #fde050）。首頁用的是 `build.py` 內嵌進 `index.html` 的壓縮版 |
+| `build.py` | 改完 `style.css` 後執行 `python3 build.py`，把 CSS 壓縮內嵌到首頁 |
+| `assets/img/` | 網站用圖片，全部是 WebP，並有不同尺寸給手機／電腦 |
+| `assets/agrivoltaic.jpg` | 只給社群分享預覽（og:image）用 |
 
 > 出貨程式是內部工具，不放在這個網站上，也不要從這裡連過去。
 
@@ -32,6 +34,24 @@
 3. GitHub → Settings → Pages → Custom domain 應顯示 `tw-sheep.com`，DNS check 通過、憑證發好後勾 **Enforce HTTPS**。
    HTTPS 生效後，Cloudflare 那幾筆可以改回橘雲（Proxied），SSL/TLS 模式設 **Full**。
 
+## 速度與流量（2026-12-01）
+
+- 不載入 Google Fonts，改用系統中文字型（蘋果 PingFang、Windows 微軟正黑體、Android 思源黑體）。中文網路字型約 1.5MB，是原本最慢的原因。
+- 圖片全部轉 WebP，依螢幕寬度給不同尺寸（`srcset`），首屏以外的圖延後載入（`loading="lazy"`）。
+- 首頁 CSS 內嵌，首屏只要 4 個請求、約 150KB。
+- 加新圖片時：轉成 WebP、寬度不超過實際顯示寬度的 2 倍，放 `assets/img/`，非首屏的加 `loading="lazy"`。
+
+### 要撐百萬瀏覽：開 Cloudflare 代理快取
+
+GitHub Pages 每月流量軟上限約 100GB。一次完整瀏覽約 300KB，100 萬次約 300GB，會超過。
+開 Cloudflare 代理（橘雲，免費、流量不限）後，大部分請求由 Cloudflare 全球節點直接回應，不會打到 GitHub。
+
+1. GitHub Pages 的 HTTPS 憑證發好、勾了 Enforce HTTPS 之後，Cloudflare DNS 裡 `@` 四筆 A 和 `www` 改成 **Proxied（橘雲）**。
+2. SSL/TLS 模式維持 **Full**（不要用 Flexible，會無限轉址）。
+3. Caching → Cache Rules 新增規則：主機名稱等於 `tw-sheep.com`，副檔名為 webp/png/jpg/css → Eligible for cache，Edge TTL 1 個月，Browser TTL 1 週。
+4. 改版後到 Caching → Configuration → Purge Everything 清快取。
+5. 注意：開橘雲後 GitHub 有時無法自動續約憑證。若 GitHub Pages 設定頁出現憑證錯誤，暫時切回灰雲，等憑證更新再切回。Meta 的 DNS TXT 驗證不受影響。
+
 ## Meta 驗證
 
 1. **網域驗證**：Meta 企業管理平台 → 設定 → 品牌安全 → 網域 → 新增網域。
@@ -44,5 +64,5 @@
 
 ## 之後要換的東西
 
-- 照片：`assets/photos/` 目前三張取自〈羊咩咩日誌〉光電案場照片，之後可換成高解析度原檔。
+- 照片：`assets/img/*-under-panels.webp` 目前三張取自〈羊咩咩日誌〉光電案場照片，之後可換成高解析度原檔。
 - 實績數據區塊暫時移除；要放回時可從 commit 002d5c2 取回。
