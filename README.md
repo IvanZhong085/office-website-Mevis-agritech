@@ -16,12 +16,21 @@
 
 1. **GitHub Pages**：Settings → Pages → Source 選 `Deploy from a branch`，分支 `main`、資料夾 `/ (root)`。
    免費方案下 repo 必須是 Public 才能開 Pages。
-2. **買網域**：建議 `mevis-agritech.com`（或公司登記後可申請的 `mevis-agritech.com.tw`）。
-3. **DNS**（在網域商後台設定）：
-   - `A` 記錄（`@`）：185.199.108.153、185.199.109.153、185.199.110.153、185.199.111.153
-   - `CNAME` 記錄（`www`）：`ivanzhong085.github.io`
-4. 回到 Settings → Pages → Custom domain 填 `www.mevis-agritech.com`，等憑證發好後勾 **Enforce HTTPS**。
-   （GitHub 會自動在 repo 加一個 `CNAME` 檔。網域還沒買之前不要先填，以免被別人搶先接管。）
+2. **網域 `tw-sheep.com`（Cloudflare）**：repo 裡的 `CNAME` 檔已設為 `tw-sheep.com`。
+   到 Cloudflare → tw-sheep.com → DNS → Records 新增：
+
+   | Type | Name | Content | Proxy status |
+   |---|---|---|---|
+   | A | `@` | 185.199.108.153 | DNS only（灰雲） |
+   | A | `@` | 185.199.109.153 | DNS only |
+   | A | `@` | 185.199.110.153 | DNS only |
+   | A | `@` | 185.199.111.153 | DNS only |
+   | CNAME | `www` | `ivanzhong085.github.io` | DNS only |
+
+   如果 `@` 或 `www` 原本已經有其他記錄（例如別的服務），先確認再刪。
+   內部出貨程式若也放在這個網域，請用子網域（例如 `ship.tw-sheep.com`），官網不連過去。
+3. GitHub → Settings → Pages → Custom domain 應顯示 `tw-sheep.com`，DNS check 通過、憑證發好後勾 **Enforce HTTPS**。
+   HTTPS 生效後，Cloudflare 那幾筆可以改回橘雲（Proxied），SSL/TLS 模式設 **Full**。
 
 ## Meta 驗證
 
@@ -31,9 +40,9 @@
 2. **商家驗證**：企業管理平台 → 安全中心 → 開始驗證。
    公司名稱「羊來了有限公司」、統編 60396305、地址「彰化縣溪州鄉俊仁路122號」、電話 04-8894018，
    必須和經濟部商工登記、網站頁尾完全一致。
-3. 加分：申請網域信箱（例如 `service@mevis-agritech.com`），Meta 可以寄驗證碼到網域信箱。
+3. 加分：申請網域信箱（例如 `service@tw-sheep.com`，可用 Cloudflare Email Routing 免費轉寄到 Gmail），Meta 可以寄驗證碼到網域信箱。
 
 ## 之後要換的東西
 
-- 照片：目前用的是插圖與標誌，沒有照片。把照片放進 `assets/photos/` 後再加到頁面。
+- 照片：`assets/photos/` 目前三張取自〈羊咩咩日誌〉台西案場照片，之後可換成高解析度原檔。
 - 台西實測數據更新時，改 `index.html` 裡「台西光電案場實測」段落與下方 `zones` 陣列。

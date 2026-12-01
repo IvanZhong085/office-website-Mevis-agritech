@@ -75,6 +75,12 @@ p{margin:0 0 .8em}
 .trio .tag{display:inline-block;background:var(--sun);color:var(--sunink);font-weight:900;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:12px}
 .trio p{color:var(--soft);margin:8px 0 0}
 
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.photos figure{margin:0}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px 20px 20px 4px}
+.photos figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:760px){.photos{grid-template-columns:minmax(0,1fr)}}
+
 /* services */
 .blue{background:var(--blueband);color:#fff}
 .blue h2{color:#fff}
