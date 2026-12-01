@@ -7,10 +7,13 @@
 | `index.html` | 首頁：羊電共生、服務、三郎牧羊場國產羊肉、關於、聯絡 |
 | `privacy.html` | 隱私權政策（含資料刪除方式，Meta 需要） |
 | `terms.html` | 服務條款（網路購物） |
-| `style.css` | 樣式（品牌藍 #004a8f、品牌黃 #fde050）。首頁用的是 `build.py` 內嵌進 `index.html` 的壓縮版 |
-| `build.py` | 改完 `style.css` 後執行 `python3 build.py`，把 CSS 壓縮內嵌到首頁 |
+| `style.css` | 樣式，依 2026 品牌規範：群青藍 #00529D、光蔚黃 #FFE55F、羊毛灰 #898989 與其色階、藍白顆粒漸層。首頁用的是 `build.py` 內嵌進 `index.html` 的壓縮版 |
+| `build.py` | 改完 `style.css` 或 `assets/brand/` 後執行 `python3 build.py`：把 CSS 內嵌到首頁、把品牌標誌／符號做成內嵌 SVG sprite |
+| `assets/brand/` | 品牌標誌（E-1 商標、E-4 全名商標、A-1 標誌徽章）與五個品牌延伸符號，由設計資料夾的去背 PNG 向量化成 SVG |
+| `assets/fonts/` | 源樣黑體 Bold（只含標題用字）與 Tilt Warp（英數）的子集 woff2 |
+| `tools/subset_fonts.py` | 標題文字有新增中文字時重跑，重新產生字型子集 |
 | `assets/img/` | 網站用圖片，全部是 WebP，並有不同尺寸給手機／電腦 |
-| `assets/agrivoltaic.jpg` | 只給社群分享預覽（og:image）用 |
+| `assets/og.jpg` | 社群分享預覽圖（og:image，1200×630） |
 
 > 出貨程式是內部工具，不放在這個網站上，也不要從這裡連過去。
 
@@ -36,7 +39,8 @@
 
 ## 速度與流量（2026-12-01）
 
-- 不載入 Google Fonts，改用系統中文字型（蘋果 PingFang、Windows 微軟正黑體、Android 思源黑體）。中文網路字型約 1.5MB，是原本最慢的原因。
+- 品牌字型只用在標題：源樣黑體子集約 21KB、Tilt Warp 子集約 7KB，`font-display:swap` 不擋畫面。內文用系統黑體（源樣黑體是思源黑體的衍生字型，Android／Noto 外觀一致；完整中文字型每個字重約 10MB，不可整包載入）。
+- **改標題文字時**：有新的中文字就要跑 `python3 tools/subset_fonts.py "<設計資料夾>/1.0 基本系統/1.06 品牌打字字體"`，否則新字會以系統字顯示。
 - 圖片全部轉 WebP，依螢幕寬度給不同尺寸（`srcset`），首屏以外的圖延後載入（`loading="lazy"`）。
 - 首頁 CSS 內嵌，首屏只要 4 個請求、約 150KB。
 - 加新圖片時：轉成 WebP、寬度不超過實際顯示寬度的 2 倍，放 `assets/img/`，非首屏的加 `loading="lazy"`。
@@ -48,7 +52,7 @@ GitHub Pages 每月流量軟上限約 100GB。一次完整瀏覽約 300KB，100 
 
 1. GitHub Pages 的 HTTPS 憑證發好、勾了 Enforce HTTPS 之後，Cloudflare DNS 裡 `@` 四筆 A 和 `www` 改成 **Proxied（橘雲）**。
 2. SSL/TLS 模式維持 **Full**（不要用 Flexible，會無限轉址）。
-3. Caching → Cache Rules 新增規則：主機名稱等於 `tw-sheep.com`，副檔名為 webp/png/jpg/css → Eligible for cache，Edge TTL 1 個月，Browser TTL 1 週。
+3. Caching → Cache Rules 新增規則：主機名稱等於 `tw-sheep.com`，副檔名為 webp/png/jpg/css/svg/woff2 → Eligible for cache，Edge TTL 1 個月，Browser TTL 1 週。
 4. 改版後到 Caching → Configuration → Purge Everything 清快取。
 5. 注意：開橘雲後 GitHub 有時無法自動續約憑證。若 GitHub Pages 設定頁出現憑證錯誤，暫時切回灰雲，等憑證更新再切回。Meta 的 DNS TXT 驗證不受影響。
 
